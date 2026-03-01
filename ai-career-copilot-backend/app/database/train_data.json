@@ -1,0 +1,149 @@
+{
+    "users": [
+        {
+            "id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "email": "dhruvildattani9@gmail.com",
+            "password": "1234567890"
+        },
+        {
+            "id": "588266a5-7fb7-4fed-8832-35acceccae5a",
+            "email": "test@test.com",
+            "password": "test"
+        },
+        {
+            "id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "email": "dhruvildattani623@gmail.com",
+            "password": "1234567890"
+        }
+    ],
+    "sessions": {
+        "1b1b453b-42be-484a-9437-bcdce2d2c135": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "5123cbfc-0ba1-40de-8d30-6be81b21e11b": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "3f0a8bbe-687f-46da-a490-a4e42d9bd98e": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "03432b2a-cc2a-46e5-a3b8-90619d885a72": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "9f580f6d-c619-4349-9b0d-a29e9bdf030b": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "f96bd21d-b769-47a6-8c37-3f20f447efd1": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "b605c72f-6f74-47e0-85f3-0b921248d3cb": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "61e6cc3c-514a-4f16-8953-da0487c8f9c2": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+        "e30c6e3e-8046-4432-a482-3dc60be203d0": "0a319da8-d7e6-4442-ae74-9416faba4797",
+        "366e9446-f63c-4c85-b33c-22e28a689c35": "0a319da8-d7e6-4442-ae74-9416faba4797"
+    },
+    "profiles": [],
+    "resumes": [
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "file_url": "http://localhost:8000/uploads/resumes/165a1266-aef9-4c3c-9124-aef5ebfcf465.pdf",
+            "id": "602af48d-a636-45d6-ab65-ef7f082c96cc",
+            "uploaded_at": "2026-02-27T19:11:08.004838"
+        }
+    ],
+    "interviews": [
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "score": 42,
+            "feedback": "[\"Deepen your understanding of core technical concepts and be more specific in examples.\",\"Structure your answers with a clear beginning, middle, and end to improve clarity.\"]",
+            "id": "221e715a-a35b-4a23-85e0-67a1c6404ff7",
+            "created_at": "2026-03-01T14:04:12.272642"
+        },
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "score": 41,
+            "feedback": "[\"Deepen your understanding of core technical concepts and be more specific in examples.\",\"Structure your answers with a clear beginning, middle, and end to improve clarity.\",\"Maintain steady eye contact with the camera and avoid chaotic body movements.\"]",
+            "id": "69aac73b-abeb-4f70-9e21-f49221f21194",
+            "created_at": "2026-03-01T14:04:12.170650"
+        },
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "score": 37,
+            "feedback": "[\"Deepen your understanding of core technical concepts and be more specific in examples.\",\"Structure your answers with a clear beginning, middle, and end to improve clarity.\",\"Maintain steady eye contact with the camera and avoid chaotic body movements.\"]",
+            "id": "e0d85e16-7f3f-4bd6-af96-06634be79530",
+            "created_at": "2026-03-01T06:45:51.124199"
+        }
+    ],
+    "chats": [
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "message": "hi",
+            "response": "Hello! I am your AI Career Copilot. How can I assist you with your career goals today?",
+            "id": "1f3ec689-0f3e-489a-93cb-edf24bde1bd2",
+            "created_at": "2026-03-01T17:33:44.041769"
+        },
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "message": "how to become data scientices",
+            "response": "**Skills**\n1. Statistical Analysis: Proficiency in statistical methods and techniques, such as regression analysis, hypothesis testing, and probability distributions.\n2. Programming: Strong foundation in at least one programming language, such as Python or R, for data manipulation and analysis.\n3. Machine Learning: Understanding of various machine learning algorithms, including supervised, unsupervised, and reinforcement learning.\n4. Data Manipulation: Ability to clean, preprocess, and transform data using tools like Pandas, NumPy, or dplyr.\n5. Data Visualization: Ability to create clear, effective visualizations using tools like Matplotlib, Seaborn, or Tableau.\n6. Big Data Technologies: Familiarity with big data technologies, such as Hadoop, Spark, or Hive, for handling large datasets.\n7. SQL: Knowledge of Structured Query Language (SQL) for data extraction and manipulation.\n\n**Roadmap**\n1. Earn a bachelor's or master's degree in a quantitative field, such as mathematics, statistics, or computer science.\n2. Gain practical experience through internships or projects.\n3. Acquire relevant certifications, such as Data Science Council of America's Data Science Certified Professional (DASCA-DSS) or Microsoft Certified: Azure Data Scientist Associate.\n4. Stay updated with the latest trends and techniques in data science through online courses, blogs, and industry events.\n\n**Tools**\n1. Jupyter Notebook: For data exploration, visualization, and sharing results.\n2. Anaconda: For managing Python environments and installing packages.\n3. Git: For version control and collaboration.\n4. Tableau: For data visualization and reporting.\n5. SQL: For data extraction and manipulation.\n6. Big Data platforms: Hadoop, Spark, Hive, or similar.\n\n**Certifications**\n1. Data Science Council of America's Data Science Certified Professional (DASCA-DSS)\n2. Microsoft Certified: Azure Data Scientist Associate\n3. Kaggle: Kaggle is a platform for data science competitions where you can earn certificates by completing challenges.\n\n**Interview Preparation Tips**\n1. Brush up on your programming skills and be prepared to write code during the interview.\n2. Practice problem-solving using real-world datasets and tools.\n3. Be familiar with various machine learning algorithms and their applications.\n4. Understand the business context of the role and how data science fits into the organization.\n5. Prepare to discuss your projects and explain the methods and results.\n6. Demonstrate your communication skills and ability to explain complex concepts to non-technical stakeholders.\n7. Be prepared to discuss ethical considerations in data science.",
+            "id": "c8e67c00-cd18-428a-902e-1142575aec5f",
+            "created_at": "2026-03-01T17:33:40.700335"
+        },
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "message": "hi",
+            "response": "Hello! I am your AI Career Copilot. How can I assist you with your career goals today?",
+            "id": "c4d95e87-f56f-4b51-8385-4063f0069744",
+            "created_at": "2026-03-01T17:33:12.018070"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "how to become web developer",
+            "response": "**Skills**\n1. HTML, CSS, and JavaScript: These are the foundational technologies for building websites and web applications.\n2. Front-end frameworks: Familiarize yourself with popular frameworks like React, Angular, or Vue.js.\n3. Back-end programming: Learn a back-end language like Python, Ruby, PHP, or Node.js, and become proficient in a web framework such as Django, Ruby on Rails, or Express.js.\n4. Databases: Understand how to design, create, and manage databases using SQL or NoSQL databases like MySQL, PostgreSQL, or MongoDB.\n5. Version control: Master Git or another version control system for managing code changes.\n6. Testing and debugging: Learn testing frameworks and debugging tools to ensure your code is reliable and error-free.\n7. Familiarity with various tools and libraries: Be open to learning new technologies and libraries as they evolve.\n\n**Roadmap**\n1. Start with HTML, CSS, and JavaScript: Build websites from scratch and learn the fundamentals of web development.\n2. Front-end development: Choose a front-end framework and build projects to gain hands-on experience.\n3. Back-end development: Choose a back-end language and framework, and build APIs and server-side applications.\n4. Databases: Learn database design and management, and build projects that involve data storage and retrieval.\n5. Version control: Master Git or another version control system to manage your code.\n6. Testing and debugging: Learn testing frameworks and debugging tools to ensure your code is reliable.\n7. Continuous learning: Stay updated with new technologies, frameworks, and best practices.\n\n**Tools**\n1. IDEs: Use Integrated Development Environments (IDEs) like Visual Studio Code, Atom, or Sublime Text.\n2. Text editors: Consider text editors like Notepad++ or Sublime Text for smaller projects.\n3. Frameworks: Use popular front-end frameworks like React, Angular, or Vue.js, and back-end frameworks like Django, Ruby on Rails, or Express.js.\n4. Libraries: Familiarize yourself with libraries like jQuery, React Router, or Redux.\n5. Version control: Use Git or another version control system to manage your code.\n\n**Certifications**\n1. FreeCodeCamp: Complete the Front End Libraries, Front End Development Libraries, and Back End Development Libraries certifications.\n2. Mozilla Developer Network: Take the Web Developer Certification and learn HTML, CSS, and JavaScript.\n3. Microsoft Certified: Consider Microsoft's Certified: Azure Developer Associate or Microsoft Certified: Solutions Developer certifications.\n4. Google: Google offers various certifications for Google Cloud Platform and Google Analytics.\n5. Udemy: Take courses and earn certificates in specific technologies or frameworks.\n\n**Interview Preparation Tips**\n1. Build a strong portfolio: Showcase your projects and demonstrate your skills.\n2. Understand the interviewer's perspective: Prepare for common interview questions and be able to discuss your problem-solving approach.\n3. Practice coding: Use platforms like LeetCode, HackerRank, or Codecademy to practice coding problems.\n4. Brush up on your theoretical knowledge: Review HTML, CSS, JavaScript, and other topics as needed.\n5. Stay updated with the latest technologies: Be familiar with the latest trends and tools in web development.\n6. Mock interviews: Practice interviewing with friends",
+            "id": "ae395e61-a7b0-4975-ad64-82ece444df46",
+            "created_at": "2026-03-01T15:00:36.002135"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "what is your name",
+            "response": "I am the AI Career Copilot! I don't have a human name, but I'm here to be your dedicated career advisor.",
+            "id": "6464a613-89a7-4b33-a8e1-4af2bc51cb4e",
+            "created_at": "2026-03-01T14:59:56.882464"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "hi",
+            "response": "Hello! I am your AI Career Copilot. How can I assist you with your career goals today?",
+            "id": "3515e684-4694-445a-b139-8d90094ed450",
+            "created_at": "2026-03-01T14:59:51.848904"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "how to become web developer",
+            "response": "**Skills**\n1. HTML, CSS, and JavaScript: These are the foundational technologies for building websites and web applications.\n2. Front-end frameworks: Familiarize yourself with popular frameworks like React, Angular, or Vue.js for building dynamic user interfaces.\n3. Back-end technologies: Learn a back-end language like Python, Ruby, Node.js, or PHP to handle server-side logic and data storage with a database.\n4. Version control: Git is a must-have skill for managing code repositories and collaborating with other developers.\n5. Familiarity with tools: Understand tools like Visual Studio Code, Sublime Text, or Atom for coding, and Chrome DevTools for debugging and optimization.\n\n**Roadmap**\n1. Start with the basics: Learn HTML, CSS, and JavaScript. Build simple websites and projects to practice.\n2. Front-end frameworks: Choose one and learn it thoroughly. Build projects using the framework.\n3. Back-end technologies: Learn a back-end language and a database system. Build a simple web application.\n4. Version control: Learn Git and how to use it for versioning and collaboration.\n5. Build a portfolio: Create a website showcasing your projects and skills.\n\n**Tools**\n1. Visual Studio Code: A popular, open-source code editor with built-in features for debugging, syntax highlighting, and extensions.\n2. Sublime Text: A lightweight and versatile code editor with a minimalist interface and powerful features.\n3. Atom: A free, open-source code editor with a modern interface and a growing ecosystem of plugins.\n4. Chrome DevTools: A web browser development tool for debugging, testing, and optimizing web applications.\n\n**Certifications**\n1. Mozilla Developer Network (MDN) Web Developer Certification: Free and covers HTML, CSS, and JavaScript.\n2. FreeCodeCamp: Offers a comprehensive curriculum with a certification for completing all projects.\n3. W3Schools: Offers certifications for HTML, CSS, JavaScript, and various web technologies.\n4. Google's Certificate in Data Analytics: While not specifically a web development certification, having data analytics skills can be beneficial for web developers.\n\n**Interview Preparation Tips**\n1. Build a strong portfolio: Showcase your projects and skills to demonstrate your abilities.\n2. Brush up on fundamentals: Be prepared to answer questions about HTML, CSS, and JavaScript.\n3. Practice problem-solving: Use resources like LeetCode, HackerRank, or CodeSignal to practice coding problems.\n4. Stay updated: Keep learning new technologies and trends in web development.\n5. Network: Connect with other developers and attend meetups, conferences, or online communities.",
+            "id": "6134eb0c-73ae-46a5-9fa0-1ca57590f00f",
+            "created_at": "2026-03-01T14:56:40.913450"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "what is your name",
+            "response": "I'm an AI Career Advisor. I'm here to help you navigate your career path in the field of Artificial Intelligence. Let's get started with some advice.\n\n**Skills:**\n1. Programming languages: Python, R, Java, C++, and JavaScript are commonly used in AI.\n2. Machine Learning: Deep Learning, Neural Networks, Regression, Classification, Clustering, and Reinforcement Learning.\n3. Data Science: Data preprocessing, Data Visualization, Data Mining, and Statistical Analysis.\n4. Mathematics: Linear Algebra, Probability, Statistics, and Calculus.\n5. AI Technologies: TensorFlow, PyTorch, Keras, Scikit-learn, OpenCV, and Hadoop.\n\n**Roadmap:**\n1. Start with a Bachelor's or Master's degree in Computer Science, Mathematics, Statistics, or a related field.\n2. Gain programming skills in Python, R, or another popular AI language.\n3. Learn the fundamentals of machine learning and data science.\n4. Build a strong foundation in mathematics.\n5. Explore advanced topics like deep learning, neural networks, and reinforcement learning.\n6. Stay updated with the latest AI technologies and trends.\n\n**Tools:**\n1. Jupyter Notebook: For data analysis, visualization, and machine learning projects.\n2. Git: For version control and collaboration.\n3. Google Colab: For cloud-based machine learning and data science projects.\n4. Anaconda: For managing and distributing packages and dependencies.\n5. TensorFlow and PyTorch: For deep learning and neural networks.\n6. Scikit-learn: For machine learning algorithms and data analysis.\n\n**Certifications:**\n1. Google Professional Certificate in Machine Learning with TensorFlow.\n2. Microsoft Certified: Azure AI Engineer Associate.\n3. IBM AI Engineering Professional Certificate.\n4. Deep Learning Specialization by Andrew Ng on Coursera.\n5. NLP Specialization by deeplearning.ai on Coursera.\n\n**Interview Preparation Tips:**\n1. Build a strong foundation in the fundamentals of AI, machine learning, and data science.\n2. Practice coding problems on platforms like LeetCode, HackerRank, or Kaggle.\n3. Learn to explain complex concepts in simple terms.\n4. Stay updated with the latest AI trends and technologies.\n5. Prepare for behavioral questions by reflecting on your past experiences and projects.\n6. Practice problem-solving under time constraints.\n7. Be confident and articulate during the interview.",
+            "id": "d980dd97-8df2-4875-83e4-4fbc0dbf68c4",
+            "created_at": "2026-03-01T14:55:50.406106"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "how to become data scientices",
+            "response": "**Skills**\n1. Programming: Proficiency in languages such as Python, R, or SQL is essential for data science.\n2. Statistics: A strong foundation in statistics is necessary for understanding data and drawing meaningful insights.\n3. Machine Learning: Familiarity with various machine learning algorithms and techniques is crucial.\n4. Data Manipulation: Ability to clean, transform, and manipulate data using tools like NumPy, Pandas, or Excel.\n5. Data Visualization: Knowledge of data visualization tools and techniques to communicate findings effectively.\n6. Big Data Technologies: Familiarity with big data technologies like Hadoop, Spark, or Hive is beneficial.\n7. Data Science Tools: Familiarity with data science tools like Jupyter Notebook, Tableau, or Power BI.\n\n**Roadmap**\n1. Education: A bachelor's or master's degree in a relevant field like mathematics, statistics, computer science, or engineering can provide a solid foundation.\n2. Online Courses: Platforms like Coursera, edX, or DataCamp offer data science courses and certificates.\n3. Bootcamps: Consider attending a data science bootcamp for intensive, hands-on learning.\n4. Build a Project Portfolio: Apply your skills to real-world projects to demonstrate your expertise.\n5. Networking: Connect with professionals in the field through meetups, conferences, or online communities.\n\n**Tools**\n1. Jupyter Notebook: A popular open-source web application for data analysis and visualization.\n2. Tableau: A data visualization software for creating interactive and dynamic dashboards.\n3. Power BI: Microsoft's business analytics tool for data visualization and reporting.\n4. R Studio: An integrated development environment for R programming.\n5. Anaconda: A popular distribution of Python and R for scientific computing.\n\n**Certifications**\n1. Microsoft Certified: Azure Data Scientist Associate\n2. IBM: Data Science Professional Certificate\n3. SAS: Certified Data Scientist\n4. Kaggle: Kaggle Competitions and Kaggle Kernels\n5. Google: Professional Data Engineer or Professional Big Data Engineer\n\n**Interview Preparation Tips**\n1. Brush up on your programming skills.\n2. Practice solving machine learning problems on platforms like LeetCode or Kaggle.\n3. Be prepared to discuss your projects and their results.\n4. Familiarize yourself with industry trends and emerging technologies.\n5. Prepare answers to common behavioral and technical interview questions.\n6. Practice your communication skills and be able to explain your findings in a clear and concise manner.",
+            "id": "872e4c83-7644-4dad-8b6a-7c012c797e0f",
+            "created_at": "2026-03-01T14:55:02.792145"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "how to become data scientices",
+            "response": "Processed your input. Response stored.",
+            "id": "68681692-fd7f-4189-bed7-279c82ab9c1d",
+            "created_at": "2026-03-01T14:36:18.239307"
+        },
+        {
+            "user_id": "ed77485b-c8b0-4dc1-a42c-6026d5773dc7",
+            "message": "hi",
+            "response": "Processed your input. Response stored.",
+            "id": "6fcf2078-eaf1-4d48-bfb0-eb4676831bed",
+            "created_at": "2026-03-01T14:35:51.756341"
+        },
+        {
+            "user_id": "0a319da8-d7e6-4442-ae74-9416faba4797",
+            "message": "hi",
+            "response": "Processed your input. Response stored.",
+            "id": "388ad372-b367-4de1-a9d5-435e717ab14c",
+            "created_at": "2026-03-01T05:59:51.114574"
+        }
+    ]
+}

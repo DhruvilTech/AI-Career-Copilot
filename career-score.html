@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Score - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Load html2pdf for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .score-circle-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .score-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--dark-blue);
+            line-height: 1;
+        }
+
+        .score-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link active">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" id="pdf-content-area">
+            <h1 class="text-center mb-8">Comprehensive Career Score</h1>
+
+            <div class="grid grid-cols-2 gap-8 mb-8" style="grid-template-columns: minmax(300px, 1fr) 2fr;">
+
+                <!-- Main Score Card -->
+                <div class="card text-center flex-col justify-center items-center" style="padding: 3rem 1.5rem;">
+
+                    <div class="score-circle-container">
+                        <!-- Canvas for doughnut chart -->
+                        <canvas id="mainScoreChart"></canvas>
+
+                        <div class="score-text">
+                            <div class="score-value">72</div>
+                            <div class="score-label">Out of 100</div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-2">Strong Candidate</h3>
+                    <p style="font-size: 0.95rem;">You are in the top 35% of applicants for Senior Frontend roles in
+                        your area.</p>
+
+                    <button class="btn btn-outline mt-4" id="download-pdf-btn">Download PDF Report</button>
+                </div>
+
+                <!-- Breakdown Charts -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Score Breakdown</h3>
+                        <!-- Canvas for Radar Chart -->
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Historical Progress</h3>
+                        <!-- Canvas for Line Chart -->
+                        <div class="chart-container">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card" style="grid-column: span 2 / span 2;">
+                        <h3 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Recommendations to Improve Score</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                style="padding: 1rem; background: #f8fafc; border-radius: var(--radius); border-left: 4px solid var(--primary-blue);">
+                                <h4 style="margin-bottom: 0.25rem; font-size: 1rem;">Complete Mock Interviews</h4>
+                                <p style="font-size: 0.85rem; margin-bottom: 0;">Raises Interview Score by up to 15
+                                    points.</p>
+                            </div>
+                            <div
+                                style="padding: 1rem; background: #f8fafc; border-radius: var(--radius); border-left: 4px solid var(--primary-blue);">
+                                <h4 style="margin-bottom: 0.25rem; font-size: 1rem;">Add AWS Certification</h4>
+                                <p style="font-size: 0.85rem; margin-bottom: 0;">Raises Market Match by 12 points.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Main Score Doughnut
+            const ctxMain = document.getElementById('mainScoreChart').getContext('2d');
+            new Chart(ctxMain, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [72, 28],
+                        backgroundColor: ['#2563EB', '#E2E8F0'],
+                        borderWidth: 0,
+                        cutout: '85%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        animateScale: true,
+                        animateRotate: true
+                    },
+                    plugins: { tooltip: { enabled: false } },
+                    events: [] // Disable hover
+                }
+            });
+
+            // Radar Chart for Breakdown
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Resume Formatting', 'Skill Verification', 'Interview Prep', 'Market Demand', 'Experience Level'],
+                    datasets: [{
+                        label: 'Your Profile',
+                        data: [82, 76, 45, 90, 68],
+                        backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                        borderColor: '#2563EB',
+                        pointBackgroundColor: '#2563EB',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#2563EB'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // hide numbers on axes
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Line Chart for Progress
+            const ctxLine = document.getElementById('lineChart').getContext('2d');
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Current'],
+                    datasets: [{
+                        label: 'Overall Score',
+                        data: [45, 52, 58, 65, 72],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            grid: { borderDash: [5, 5] }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // PDF Download functionality
+            const downloadBtn = document.getElementById('download-pdf-btn');
+            if (downloadBtn) {
+                downloadBtn.addEventListener('click', function () {
+                    const element = document.getElementById('pdf-content-area');
+                    // Hide the button itself during PDF generation
+                    this.style.display = 'none';
+
+                    const opt = {
+                        margin: 0.5,
+                        filename: 'AI_Career_Score_Report.pdf',
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true, logging: false },
+                        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+                    };
+
+                    html2pdf().set(opt).from(element).save().then(() => {
+                        // Restore button visibility
+                        this.style.display = 'inline-block';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="flex justify-between items-center mb-8" style="flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h1 style="margin-bottom: 0.5rem;">Welcome back, <span id="user-greeting">User</span>!</h1>
+                    <p style="margin-bottom: 0;">Here's an overview of your career progress.</p>
+                </div>
+                <div>
+                    <a href="resume.html" class="btn btn-primary" id="dashboard-action-btn">Update Resume</a>
+                </div>
+            </div>
+
+            <!-- Key Metrics Grid -->
+            <div class="grid grid-cols-4 gap-6 mb-8">
+                <div class="card">
+                    <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Total Resumes</h3>
+                    <div class="flex items-center justify-between">
+                        <span style="font-size: 2rem; font-weight: 700; color: var(--dark-blue);"
+                            id="resume-count">0</span>
+                        <div
+                            style="width: 40px; height: 40px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="pb-resume" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Skill Match</h3>
+                    <div class="flex items-center justify-between">
+                        <span style="font-size: 2rem; font-weight: 700; color: var(--dark-blue);"
+                            id="db-skill-match">--%</span>
+                        <div
+                            style="width: 40px; height: 40px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="pb-skill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Interviews Taken
+                    </h3>
+                    <div class="flex items-center justify-between">
+                        <span style="font-size: 2rem; font-weight: 700; color: var(--dark-blue);"
+                            id="interview-count">0</span>
+                        <div
+                            style="width: 40px; height: 40px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="badge mt-4">Needs Practice</span>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Career Readiness
+                    </h3>
+                    <div class="flex items-center justify-between">
+                        <span style="font-size: 2rem; font-weight: 700; color: var(--dark-blue);"
+                            id="db-readiness">--%</span>
+                        <div
+                            style="width: 40px; height: 40px; background: #eff6ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary-blue);">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="pb-readiness" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content Grid -->
+            <div class="grid grid-cols-3 gap-8">
+                <!-- Left Column (Activity & Roadmap) -->
+                <div style="grid-column: span 2 / span 2;">
+                    <div class="card mb-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2>Recent Activity</h2>
+                            <a href="#">View All</a>
+                        </div>
+                        <ul class="flex-col gap-4">
+                            <li class="flex items-center gap-4 pb-4" style="border-bottom: 1px solid var(--border);">
+                                <div
+                                    style="width: 10px; height: 10px; border-radius: 50%; background-color: var(--primary-blue);">
+                                </div>
+                                <div>
+                                    <p style="margin: 0; font-weight: 500;">Account Created</p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Today</p>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-4 pb-4" style="border-bottom: 1px solid var(--border);"
+                                id="activity-resume" style="display: none;">
+                                <div style="width: 10px; height: 10px; border-radius: 50%; background-color: #10b981;">
+                                </div>
+                                <div>
+                                    <p style="margin: 0; font-weight: 500;">Resume Uploaded & Scored</p>
+                                    <p style="margin: 0; font-size: 0.85rem; color: var(--text-secondary);">Waiting for
+                                        processing...</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2>Recommended Next Steps</h2>
+                        </div>
+                        <div class="flex-col gap-4">
+                            <div class="card"
+                                style="box-shadow: none; background: #f8fafc; border-left: 4px solid var(--primary-blue);">
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Complete AI Mock Interview</h3>
+                                <p style="font-size: 0.9rem; margin-bottom: 1rem;">Practice for behavioral questions
+                                    based on your profile.</p>
+                                <a href="interview.html" class="btn btn-outline"
+                                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">Start Practice</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column (Quick Actions) -->
+                <div style="grid-column: span 1 / span 1;">
+                    <div class="card mb-8">
+                        <h2 class="mb-4">Quick Links</h2>
+                        <div class="flex-col gap-2">
+                            <a href="skill-analysis.html" class="btn btn-outline btn-block text-left"
+                                style="justify-content: flex-start;">🔍 View Skill Gap Analysis</a>
+                            <a href="jobs.html" class="btn btn-outline btn-block text-left"
+                                style="justify-content: flex-start;">💼 Browse Matched Jobs</a>
+                            <a href="chatbot.html" class="btn btn-outline btn-block text-left"
+                                style="justify-content: flex-start;">💬 Ask AI Career Coach</a>
+                        </div>
+                    </div>
+
+                    <div class="card"
+                        style="background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue)); color: white; border: none;">
+                        <h2 style="color: white; margin-bottom: 1rem;">Unlock Premium Insights</h2>
+                        <p style="color: rgba(255,255,255,0.8); margin-bottom: 1.5rem;">Get deep dive reports, 1-on-1
+                            expert review, and unlimited AI interviews.</p>
+                        <button class="btn btn-block" style="background: white; color: var(--dark-blue);">Upgrade
+                            Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

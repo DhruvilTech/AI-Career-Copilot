@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Analysis - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="skill-analysis.html" class="nav-link active">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 style="margin-bottom: 0.5rem;">Skill Gap Analysis</h1>
+                    <p style="margin: 0;">Target Role: <strong>Senior Software Engineer</strong></p>
+                </div>
+                <div class="text-right">
+                    <span style="font-size: 2rem; font-weight: bold; color: var(--primary-blue);">76%</span>
+                    <p style="margin: 0; font-size: 0.9rem;">Overall Match</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-8 mb-8"
+                style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+                <!-- Current Skills -->
+                <div class="card" style="border-top: 4px solid #10b981;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            style="width: 32px; height: 32px; background: #d1fae5; color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            ✓</div>
+                        <h2 style="margin: 0;">Verified Skills</h2>
+                    </div>
+
+                    <div class="flex-col gap-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span style="font-weight: 500;">JavaScript / ES6+</span>
+                                <span style="color: var(--text-secondary);">Expert (95%)</span>
+                            </div>
+                            <div class="progress-container" style="height: 6px; margin: 0;">
+                                <div class="progress-bar" style="width: 95%; background-color: #10b981;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span style="font-weight: 500;">React & Redux</span>
+                                <span style="color: var(--text-secondary);">Advanced (85%)</span>
+                            </div>
+                            <div class="progress-container" style="height: 6px; margin: 0;">
+                                <div class="progress-bar" style="width: 85%; background-color: #10b981;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span style="font-weight: 500;">Node.js</span>
+                                <span style="color: var(--text-secondary);">Intermediate (60%)</span>
+                            </div>
+                            <div class="progress-container" style="height: 6px; margin: 0;">
+                                <div class="progress-bar" style="width: 60%; background-color: #10b981;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span style="font-weight: 500;">Agile Methodologies</span>
+                                <span style="color: var(--text-secondary);">Advanced (80%)</span>
+                            </div>
+                            <div class="progress-container" style="height: 6px; margin: 0;">
+                                <div class="progress-bar" style="width: 80%; background-color: #10b981;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Missing Skills -->
+                <div class="card" style="border-top: 4px solid #ef4444;">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            style="width: 32px; height: 32px; background: #fee2e2; color: #ef4444; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            !</div>
+                        <h2 style="margin: 0;">Skill Gaps (Missing)</h2>
+                    </div>
+                    <p class="mb-6" style="font-size: 0.9rem;">These skills appear frequently in job posts for your
+                        target role but are missing from your profile.</p>
+
+                    <div class="flex-col gap-4">
+                        <div
+                            style="padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #f8fafc;">
+                            <div class="flex justify-between items-center mb-2">
+                                <span style="font-weight: 600; font-size: 1.1rem;">TypeScript</span>
+                                <span class="badge" style="background: #fee2e2; color: #ef4444;">High Priority</span>
+                            </div>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Present in 82% of Senior Front-End
+                                jobs.</p>
+                            <a href="#" style="font-size: 0.85rem; font-weight: 600;">View Learning Resources →</a>
+                        </div>
+
+                        <div
+                            style="padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #f8fafc;">
+                            <div class="flex justify-between items-center mb-2">
+                                <span style="font-weight: 600; font-size: 1.1rem;">AWS / Cloud</span>
+                                <span class="badge" style="background: #fef3c7; color: #d97706;">Medium Priority</span>
+                            </div>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Present in 45% of full-stack leaning
+                                roles.</p>
+                            <a href="#" style="font-size: 0.85rem; font-weight: 600;">View Learning Resources →</a>
+                        </div>
+
+                        <div
+                            style="padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: #f8fafc;">
+                            <div class="flex justify-between items-center mb-2">
+                                <span style="font-weight: 600; font-size: 1.1rem;">System Design</span>
+                                <span class="badge" style="background: #fee2e2; color: #ef4444;">High Priority</span>
+                            </div>
+                            <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">Critical for senior level interviews.
+                            </p>
+                            <a href="#" style="font-size: 0.85rem; font-weight: 600;">View Learning Resources →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="roadmap.html" class="btn btn-primary" style="padding: 1rem 2rem;">Generate Learning Roadmap</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

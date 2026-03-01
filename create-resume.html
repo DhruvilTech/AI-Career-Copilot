@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Resume - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .step {
+            position: relative;
+            z-index: 2;
+            background: var(--white);
+            border: 2px solid var(--border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .step.active {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .step.completed {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link active">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container" style="max-width: 800px;">
+            <div class="mb-8 text-center">
+                <h1>AI Resume Builder</h1>
+                <p>Follow the steps to generate an ATS-optimized professional resume.</p>
+            </div>
+
+            <div class="card">
+                <!-- Progress Indicator -->
+                <div class="step-indicator px-8">
+                    <div class="step active" id="indicator-1">1</div>
+                    <div class="step" id="indicator-2">2</div>
+                    <div class="step" id="indicator-3">3</div>
+                    <div class="step" id="indicator-4">4</div>
+                </div>
+
+                <form id="resume-builder-form">
+                    <!-- Step 1: Personal -->
+                    <div class="form-section active" id="step-1">
+                        <h2 class="mb-6">Personal Information</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="form-group" style="grid-column: span 2 / span 2;">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" id="resume-name" class="form-control" placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" id="resume-email" class="form-control"
+                                    placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" id="resume-phone" class="form-control" placeholder="(555) 123-4567">
+                            </div>
+                            <div class="form-group" style="grid-column: span 2 / span 2;">
+                                <label class="form-label">LinkedIn / Portfolio URL</label>
+                                <input type="url" id="resume-linkedin" class="form-control"
+                                    placeholder="https://linkedin.com/in/...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Experience -->
+                    <div class="form-section" id="step-2">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2>Work Experience</h2>
+                            <button type="button" class="btn btn-outline" style="padding: 0.25rem 0.75rem;">+ Add
+                                Role</button>
+                        </div>
+                        <div class="card mb-4" style="background: #f8fafc; box-shadow: none;">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group">
+                                    <label class="form-label">Job Title</label>
+                                    <input type="text" id="resume-jobtitle" class="form-control"
+                                        placeholder="Software Engineer">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Company</label>
+                                    <input type="text" id="resume-company" class="form-control" placeholder="Tech Inc.">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2 / span 2;">
+                                    <label class="form-label">Responsibilities (AI will help format this)</label>
+                                    <textarea id="resume-resps" class="form-control" rows="4"
+                                        placeholder="I built the frontend using React and improved loading times..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Education -->
+                    <div class="form-section" id="step-3">
+                        <h2 class="mb-6">Education</h2>
+                        <div class="card mb-4" style="background: #f8fafc; box-shadow: none;">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="form-group" style="grid-column: span 2 / span 2;">
+                                    <label class="form-label">School / University</label>
+                                    <input type="text" id="resume-school" class="form-control"
+                                        placeholder="State University">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Degree</label>
+                                    <input type="text" id="resume-degree" class="form-control"
+                                        placeholder="B.S. Computer Science">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Graduation Year</label>
+                                    <input type="text" id="resume-year" class="form-control" placeholder="2020">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Skills -->
+                    <div class="form-section" id="step-4">
+                        <h2 class="mb-6">Skills & Keywords</h2>
+                        <div class="form-group">
+                            <label class="form-label">Enter comma-separated skills</label>
+                            <textarea id="resume-skills" class="form-control" rows="3"
+                                placeholder="JavaScript, React, Team Leadership, Project Management..."></textarea>
+                        </div>
+                        <div class="card"
+                            style="background: #eff6ff; border: 1px solid var(--primary-blue); border-radius: 8px;">
+                            <div class="flex items-center gap-2">
+                                <span>✨</span>
+                                <p style="margin: 0; font-size: 0.9rem;"><strong>AI Magic:</strong> We'll automatically
+                                    identify missing keywords based on common job descriptions for your target role in
+                                    the next step.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Controls -->
+                    <div class="flex justify-between mt-8 pt-6" style="border-top: 1px solid var(--border);">
+                        <button type="button" class="btn btn-outline" id="prev-btn"
+                            style="visibility: hidden;">Back</button>
+                        <button type="button" class="btn btn-primary" id="next-btn">Next Step</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="success-state" style="display: none; padding: 2rem 0;">
+                <div style="text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h2 class="mb-2">Resume Generated Successfully!</h2>
+                    <p class="mb-6">The AI has formatted your experience into an ATS-friendly layout.</p>
+                </div>
+
+                <!-- Live Resume Preview Panel -->
+                <div id="print-resume-area"
+                    style="background: white; border: 1px solid #e2e8f0; border-top: 8px solid #2563eb; border-radius: 8px; padding: 3rem; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.05); color: #1e293b; font-family: 'Georgia', serif;">
+                    <div
+                        style="text-align: center; margin-bottom: 2rem; border-bottom: 2px solid #bfdbfe; padding-bottom: 1.5rem;">
+                        <h1 id="preview-name"
+                            style="font-size: 2.5rem; margin: 0 0 0.5rem 0; color: #1e3a8a; font-family: 'Inter', sans-serif;">
+                        </h1>
+                        <p style="font-size: 0.95rem; margin: 0; color: #475569; font-family: 'Inter', sans-serif;">
+                            <span id="preview-email"></span> | <span id="preview-phone"></span> | <span
+                                id="preview-linkedin"></span>
+                        </p>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h2
+                            style="font-size: 1.25rem; color: #2563eb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 2px solid #bfdbfe; padding-bottom: 0.5rem; font-family: 'Inter', sans-serif;">
+                            Professional Experience</h2>
+                        <div style="margin-bottom: 1rem;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+                                <h3 id="preview-jobtitle"
+                                    style="margin: 0; font-size: 1.1rem; color: #1d4ed8; font-family: 'Inter', sans-serif;">
+                                </h3>
+                                <span style="font-style: italic; font-size: 0.95rem; color: #2563eb;">Present</span>
+                            </div>
+                            <div id="preview-company"
+                                style="font-weight: bold; color: #334155; margin-bottom: 0.5rem; font-family: 'Inter', sans-serif;">
+                            </div>
+                            <ul id="preview-resps"
+                                style="margin: 0; padding-left: 1.5rem; line-height: 1.6; color: #334155;">
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h2
+                            style="font-size: 1.25rem; color: #2563eb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 2px solid #bfdbfe; padding-bottom: 0.5rem; font-family: 'Inter', sans-serif;">
+                            Education</h2>
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem;">
+                            <h3 id="preview-school"
+                                style="margin: 0; font-size: 1.1rem; color: #1d4ed8; font-family: 'Inter', sans-serif;">
+                            </h3>
+                            <span id="preview-year"
+                                style="font-style: italic; font-size: 0.95rem; color: #475569;"></span>
+                        </div>
+                        <div id="preview-degree"
+                            style="color: #334155; font-weight: bold; font-family: 'Inter', sans-serif;"></div>
+                    </div>
+
+                    <div>
+                        <h2
+                            style="font-size: 1.25rem; color: #2563eb; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; border-bottom: 2px solid #bfdbfe; padding-bottom: 0.5rem; font-family: 'Inter', sans-serif;">
+                            Technical Skills</h2>
+                        <p id="preview-skills" style="line-height: 1.6; color: #334155; margin: 0;"></p>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4 align-center">
+                    <button class="btn btn-outline" id="print-pdf-btn">Download PDF</button>
+                    <a href="resume.html" class="btn btn-primary">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pre-fill user data
+            const storedEmail = localStorage.getItem('email');
+            const storedName = localStorage.getItem('full_name') || (storedEmail ? storedEmail.split('@')[0] : '');
+
+            const nameInput = document.getElementById('resume-name');
+            const emailInput = document.getElementById('resume-email');
+
+            if (nameInput && storedName) {
+                // capitalize the first letter of the generated name
+                nameInput.value = storedName.charAt(0).toUpperCase() + storedName.slice(1);
+            }
+            if (emailInput && storedEmail) {
+                emailInput.value = storedEmail;
+            }
+
+            let currentStep = 1;
+            const totalSteps = 4;
+
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const formContainer = document.querySelector('.card:first-of-type');
+            const successState = document.getElementById('success-state');
+
+            function updateUI() {
+                // Update sections
+                document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+
+                // Update indicators
+                for (let i = 1; i <= totalSteps; i++) {
+                    const ind = document.getElementById(`indicator-${i}`);
+                    ind.className = 'step'; // reset
+                    if (i < currentStep) ind.classList.add('completed');
+                    if (i === currentStep) ind.classList.add('active');
+                }
+
+                // Update buttons
+                prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+
+                if (currentStep === totalSteps) {
+                    nextBtn.textContent = 'Generate Magic Resume';
+                } else {
+                    nextBtn.textContent = 'Next Step';
+                }
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentStep === totalSteps) {
+                    // Populate Preview Template from Inputs
+                    document.getElementById('preview-name').textContent = document.getElementById('resume-name').value || "Your Name";
+                    document.getElementById('preview-email').textContent = document.getElementById('resume-email').value || "email@example.com";
+                    document.getElementById('preview-phone').textContent = document.getElementById('resume-phone').value || "(555) 555-5555";
+                    document.getElementById('preview-linkedin').textContent = document.getElementById('resume-linkedin').value || "linkedin.com/in/you";
+
+                    document.getElementById('preview-jobtitle').textContent = document.getElementById('resume-jobtitle').value || "Software Engineer";
+                    document.getElementById('preview-company').textContent = document.getElementById('resume-company').value || "Technology Inc.";
+
+                    const respsRaw = document.getElementById('resume-resps').value || "Built out multiple new features into the core web platform.\nCollaborated directly with product and design teams.";
+                    const respsList = document.getElementById('preview-resps');
+                    respsList.innerHTML = '';
+                    respsRaw.split('\n').filter(r => r.trim()).forEach(line => {
+                        const li = document.createElement('li');
+                        li.textContent = line;
+                        li.style.marginBottom = '0.5rem';
+                        respsList.appendChild(li);
+                    });
+
+                    document.getElementById('preview-school').textContent = document.getElementById('resume-school').value || "State University";
+                    document.getElementById('preview-degree').textContent = document.getElementById('resume-degree').value || "B.S. Degree";
+                    document.getElementById('preview-year').textContent = document.getElementById('resume-year').value || "2024";
+
+                    document.getElementById('preview-skills').innerHTML = `<strong>Core Technologies:</strong> ` + (document.getElementById('resume-skills').value || "Python, JavaScript, SQL, HTML, CSS");
+
+                    // Submit simulation
+                    nextBtn.innerHTML = 'Generating...';
+                    nextBtn.disabled = true;
+
+                    setTimeout(() => {
+                        localStorage.setItem('has_resume', 'true'); // Save auth flag to unlock features
+                        formContainer.style.display = 'none';
+                        successState.style.display = 'block';
+                    }, 1500);
+                } else {
+                    currentStep++;
+                    updateUI();
+                }
+            });
+
+            // Print PDF Handler
+            document.getElementById('print-pdf-btn').addEventListener('click', () => {
+                const printContents = document.getElementById('print-resume-area').innerHTML;
+                const originalContents = document.body.innerHTML;
+                document.body.innerHTML = '<div style="max-width:800px; margin: 0 auto;">' + printContents + '</div>';
+                window.print();
+                document.body.innerHTML = originalContents;
+                location.reload(); // Quick refresh to restore all handlers securely
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateUI();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Manager - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .upload-zone {
+            border: 2px dashed var(--border);
+            border-radius: var(--radius);
+            padding: 4rem 2rem;
+            text-align: center;
+            background-color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--primary-blue);
+            background-color: #f8fafc;
+        }
+
+        #resume-content {
+            display: none;
+        }
+
+        .resume-loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link active">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="flex justify-between items-center mb-8">
+                <h1>Resume Intelligence</h1>
+                <a href="create-resume.html" class="btn btn-outline" id="build-resume-btn">Build Resume Instead</a>
+            </div>
+
+            <!-- Empty State / Upload Zone -->
+            <div id="upload-section">
+                <div id="resume-error"
+                    style="color:red; background:#fee; padding:10px; margin-bottom:15px; border-radius:5px; display:none;">
+                </div>
+                <div class="card text-center mb-8" style="background-color: #f1f5f9; border: none;">
+                    <h2 class="mb-2">You have not uploaded a resume yet.</h2>
+                    <p>Upload your latest resume to unlock AI insights, skill matching, and personalized job
+                        recommendations.</p>
+                </div>
+
+                <div class="upload-zone" id="dropzone">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        style="margin: 0 auto 1.5rem auto;">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3 class="mb-2">Drag & Drop Resume Here</h3>
+                    <p class="mb-4">Supports PDF, DOCX, TXT (Max 5MB)</p>
+                    <input type="file" id="file-input" style="display: none;" accept=".pdf,.doc,.docx,.txt">
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">Browse
+                        Files</button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="resume-loading" id="loading-section">
+                <div class="spinner"></div>
+                <h3>AI is analyzing your resume...</h3>
+                <p>Extracting skills, experience, and formatting.</p>
+            </div>
+
+            <!-- Results State -->
+            <div id="resume-content">
+                <div id="resume-list-container"></div>
+
+                <h2 style="margin-top: 2rem; margin-bottom: 1rem;">Demo Analysis View</h2>
+                <div class="grid grid-cols-3 gap-8 mb-8">
+                    <!-- Left Column -->
+                    <div style="grid-column: span 2 / span 2;">
+                        <div class="card mb-8">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2>Extracted Profile</h2>
+                                <span class="badge">Analyzed just now</span>
+                            </div>
+
+                            <div class="mb-6">
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;" id="res-role">Software Engineer
+                                </h3>
+                                <p id="res-exp">5 years experience • B.S. Computer Science</p>
+                            </div>
+
+                            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Detected Skills</h3>
+                            <div class="flex gap-2" style="flex-wrap: wrap; margin-bottom: 2rem;">
+                                <span class="badge">JavaScript</span>
+                                <span class="badge">React</span>
+                                <span class="badge">Node.js</span>
+                                <span class="badge">Python</span>
+                                <span class="badge">AWS</span>
+                                <span class="badge">Agile</span>
+                                <span class="badge"
+                                    style="background: #f1f5f9; color: var(--text-secondary);">SQL</span>
+                                <span class="badge"
+                                    style="background: #f1f5f9; color: var(--text-secondary);">Git</span>
+                            </div>
+
+                            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Experience Timeline</h3>
+                            <div
+                                style="border-left: 2px solid var(--border); padding-left: 1.5rem; margin-left: 0.5rem;">
+                                <div class="mb-6" style="position: relative;">
+                                    <div
+                                        style="position: absolute; width: 12px; height: 12px; background: var(--primary-blue); border-radius: 50%; left: -1.9rem; top: 0.3rem;">
+                                    </div>
+                                    <h4 style="margin-bottom: 0.25rem;">Senior Developer @ TechCorp</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                        2021 - Present</p>
+                                    <p style="font-size: 0.95rem;">Led a team of 4 engineers to rebuild the core
+                                        customer portal.</p>
+                                </div>
+                                <div style="position: relative;">
+                                    <div
+                                        style="position: absolute; width: 12px; height: 12px; background: var(--border); border-radius: 50%; left: -1.9rem; top: 0.3rem;">
+                                    </div>
+                                    <h4 style="margin-bottom: 0.25rem;">Software Engineer @ StartupInc</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                        2018 - 2021</p>
+                                    <p style="font-size: 0.95rem;">Developed and maintained internal React dashboards.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div style="grid-column: span 1 / span 1;">
+                        <div class="card mb-6">
+                            <h2 class="mb-4 text-center">ATS Score</h2>
+                            <div style="text-align: center; margin-bottom: 1.5rem;">
+                                <div
+                                    style="font-size: 3rem; font-weight: bold; color: var(--dark-blue); line-height: 1;">
+                                    82</div>
+                                <div style="color: var(--text-secondary);">Out of 100</div>
+                            </div>
+                            <div class="progress-container mb-4">
+                                <div class="progress-bar" style="width: 82%;"></div>
+                            </div>
+                            <p style="font-size: 0.9rem; text-align: center;">Your resume scores higher than 74% of
+                                peers in your field.</p>
+                        </div>
+
+                        <div class="card">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">AI Suggestions</h3>
+                            <ul class="flex-col gap-3">
+                                <li class="flex gap-2 items-start" style="font-size: 0.9rem;">
+                                    <span style="color: #ef4444;">⚠️</span>
+                                    <span>Quantify achievements in your TechCorp role (e.g., "Increased performance by
+                                        X%").</span>
+                                </li>
+                                <li class="flex gap-2 items-start" style="font-size: 0.9rem;">
+                                    <span style="color: #ef4444;">⚠️</span>
+                                    <span>Missing trending skill: <strong>TypeScript</strong>. Consider adding if
+                                        applicable.</span>
+                                </li>
+                                <li class="flex gap-2 items-start" style="font-size: 0.9rem;">
+                                    <span style="color: #10b981;">✓</span>
+                                    <span>Formatting and parsing is clean and ATS friendly.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-6 text-center">
+                            <button class="btn btn-outline btn-block text-red-600" onclick="resetResume()">Remove &
+                                Re-upload</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

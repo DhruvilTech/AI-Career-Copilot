@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Matches - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .job-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .match-score {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .match-high {
+            background: #d1fae5;
+            color: #10b981;
+            border: 2px solid #10b981;
+        }
+
+        .match-med {
+            background: #fef3c7;
+            color: #d97706;
+            border: 2px solid #d97706;
+        }
+
+        .filters {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: white;
+            font-family: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link active">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 style="margin-bottom: 0.25rem;">AI Job Matches</h1>
+                    <p style="margin: 0; color: var(--text-secondary);">Jobs automatically filtered based on your parsed
+                        resume and skills.</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters flex items-center">
+                <span style="font-weight: 500;">Filter by:</span>
+                <select class="filter-select">
+                    <option>Match % (High to Low)</option>
+                    <option>Recently Added</option>
+                    <option>Salary Range</option>
+                </select>
+                <select class="filter-select">
+                    <option>All Locations</option>
+                    <option>Remote Only</option>
+                    <option>On-Site (New York)</option>
+                </select>
+                <select class="filter-select">
+                    <option>Full-Time</option>
+                    <option>Contract</option>
+                </select>
+                <div style="flex-grow: 1;"></div>
+                <span class="badge" style="background: var(--primary-blue); color: white;">124 Matches Found</span>
+            </div>
+
+            <!-- Job Grid -->
+            <div class="grid grid-cols-3 gap-6" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
+
+                <!-- Card 1 -->
+                <div class="card job-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Senior Frontend Engineer</h3>
+                                <p style="color: var(--primary-blue); font-weight: 500; margin-bottom: 0.5rem;">Fintech
+                                    Solutions LLC</p>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="badge"
+                                        style="background: #f1f5f9; color: var(--text-secondary);">Remote</span>
+                                    <span class="badge" style="background: #f1f5f9; color: var(--text-secondary);">$140k
+                                        - $160k</span>
+                                </div>
+                            </div>
+                            <div class="match-score match-high text-center">
+                                <span style="font-size: 0.75rem; display: block; line-height: 1;">Match</span>
+                                92%
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 0.9rem; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            We are looking for a Senior Frontend Engineer with heavy React/Redux experience to architect
+                            our new customer banking portal.
+                        </p>
+                    </div>
+                    <div>
+                        <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+                        <button class="btn btn-primary btn-block">Apply via AI Copilot</button>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card job-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">UI Developer (React)</h3>
+                                <p style="color: var(--primary-blue); font-weight: 500; margin-bottom: 0.5rem;">SaaS
+                                    Innovators</p>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="badge" style="background: #f1f5f9; color: var(--text-secondary);">New
+                                        York, NY</span>
+                                    <span class="badge" style="background: #f1f5f9; color: var(--text-secondary);">$120k
+                                        - $150k</span>
+                                </div>
+                            </div>
+                            <div class="match-score match-high text-center">
+                                <span style="font-size: 0.75rem; display: block; line-height: 1;">Match</span>
+                                88%
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 0.9rem; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            Join our core team building scalable UI components for our enterprise B2B platform. Strong
+                            JavaScript fundamentals required.
+                        </p>
+                    </div>
+                    <div>
+                        <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+                        <button class="btn btn-primary btn-block">Apply via AI Copilot</button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card job-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Full Stack Developer</h3>
+                                <p style="color: var(--primary-blue); font-weight: 500; margin-bottom: 0.5rem;">
+                                    HealthTech Inc</p>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="badge"
+                                        style="background: #f1f5f9; color: var(--text-secondary);">Remote /
+                                        Hybrid</span>
+                                    <span class="badge"
+                                        style="background: #f1f5f9; color: var(--text-secondary);">$130k+</span>
+                                </div>
+                            </div>
+                            <div class="match-score match-med text-center">
+                                <span style="font-size: 0.75rem; display: block; line-height: 1;">Match</span>
+                                74%
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 0.9rem; margin-bottom: 0.5rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                            Looking for a developer to bridge our React frontend with Node.js microservices.
+                        </p>
+                        <p style="font-size: 0.8rem; color: #ef4444; margin-bottom: 1.5rem;">
+                            ⚠️ Missing required skill: AWS, Docker
+                        </p>
+                    </div>
+                    <div>
+                        <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+                        <button class="btn btn-outline btn-block">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="card job-card">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 0.25rem;">Software Engineer, Web</h3>
+                                <p style="color: var(--primary-blue); font-weight: 500; margin-bottom: 0.5rem;">Global
+                                    Retail Co.</p>
+                                <div class="flex gap-2 mb-2">
+                                    <span class="badge"
+                                        style="background: #f1f5f9; color: var(--text-secondary);">Austin, TX</span>
+                                    <span class="badge" style="background: #f1f5f9; color: var(--text-secondary);">Not
+                                        specified</span>
+                                </div>
+                            </div>
+                            <div class="match-score match-med text-center">
+                                <span style="font-size: 0.75rem; display: block; line-height: 1;">Match</span>
+                                70%
+                            </div>
+                        </div>
+                        <p
+                            style="font-size: 0.9rem; margin-bottom: 0.5rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                            Help migrate our legacy platform to a modern React stack.
+                        </p>
+                        <p style="font-size: 0.8rem; color: #ef4444; margin-bottom: 1.5rem;">
+                            ⚠️ Missing required skill: TypeScript
+                        </p>
+                    </div>
+                    <div>
+                        <hr style="border: none; border-top: 1px solid var(--border); margin-bottom: 1rem;">
+                        <button class="btn btn-outline btn-block">View Details</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="btn btn-outline">Load More Matches</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>

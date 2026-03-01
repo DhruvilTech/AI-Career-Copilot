@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Coach - AI Career Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .chat-container {
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .chat-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: #f8fafc;
+        }
+
+        .ai-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background: var(--white);
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 80%;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-bubble {
+            padding: 1rem;
+            border-radius: 12px;
+            line-height: 1.5;
+        }
+
+        .message.ai .message-bubble {
+            background: #f1f5f9;
+            color: var(--text-primary);
+            border-top-left-radius: 2px;
+        }
+
+        .message.user .message-bubble {
+            background: var(--primary-blue);
+            color: white;
+            border-top-right-radius: 2px;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            resize: none;
+            font-family: inherit;
+            font-size: 1rem;
+            height: 60px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-blue);
+        }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: none;
+            gap: 4px;
+            padding: 0.5rem 1rem;
+            background: #f1f5f9;
+            border-radius: 12px;
+            width: fit-content;
+            border-top-left-radius: 2px;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        @keyframes typing {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .suggested-prompts {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .prompt-pill {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .prompt-pill:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container flex justify-between items-center">
+            <a href="index.html" class="nav-brand">
+                AI Career Copilot
+            </a>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <a href="skill-analysis.html" class="nav-link">Skill Analysis</a>
+                <a href="roadmap.html" class="nav-link">Roadmap</a>
+                <a href="jobs.html" class="nav-link">Jobs</a>
+                <a href="interview.html" class="nav-link">Interview</a>
+                <a href="career-score.html" class="nav-link">Career Score</a>
+                <a href="chatbot.html" class="nav-link active">Chatbot</a>
+                <div class="flex items-center gap-4" id="auth-nav-items"></div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Header -->
+                <div class="chat-header">
+                    <div class="ai-avatar">AI</div>
+                    <div>
+                        <h2 style="margin: 0; font-size: 1.1rem;">Alex</h2>
+                        <span style="font-size: 0.85rem; color: #10b981; display: flex; align-items: center; gap: 4px;">
+                            <div style="width:8px; height:8px; background:#10b981; border-radius:50%;"></div> Online
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Messages Area -->
+                <div class="chat-messages" id="chatbox">
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area">
+                    <div class="suggested-prompts" id="prompts">
+                        <button class="prompt-pill"
+                            onclick="sendMockMessage('How should I prepare for a systems design interview?')">Prepare
+                            for Systems Design</button>
+                        <button class="prompt-pill" onclick="sendMockMessage('Review my resume summary')">Review my
+                            resume summary</button>
+                        <button class="prompt-pill" onclick="sendMockMessage('What salary should I ask for?')">What
+                            salary should I ask for?</button>
+                    </div>
+
+                    <form class="input-group" id="chat-form">
+                        <input type="text" class="chat-input" id="chat-message"
+                            placeholder="Ask anything about your career..." required>
+                        <button type="submit" class="btn btn-primary"
+                            style="height: 60px; padding: 0 2rem;">Send</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        function sendMockMessage(text = null) {
+            const input = document.getElementById('chat-input');
+            const msgText = text || input.value;
+
+            if (!msgText.trim()) return;
+
+            // Hide prompts
+            document.getElementById('prompts').style.display = 'none';
+            input.value = '';
+
+            // Show user message
+            const uMsg = document.getElementById('mock-user-msg');
+            uMsg.querySelector('.message-bubble').textContent = msgText;
+            uMsg.style.display = 'flex';
+
+            const chatLog = document.getElementById('chat-messages');
+            chatLog.scrollTop = chatLog.scrollHeight;
+
+            // Show typing indicator
+            const typing = document.getElementById('typing-indicator');
+            typing.classList.add('active');
+            chatLog.scrollTop = chatLog.scrollHeight;
+
+            // Simulate delay then show AI response
+            setTimeout(() => {
+                typing.classList.remove('active');
+                document.getElementById('mock-ai-msg').style.display = 'flex';
+                chatLog.scrollTop = chatLog.scrollHeight;
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>
